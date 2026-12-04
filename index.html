@@ -1,80 +1,89 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>فيزياء مع محمود</title>
 <style>
-:root{--navy:#10233f;--blue:#2563eb;--sky:#eaf2ff;--ink:#172033;--muted:#637083;--paper:#f7f9fc}
-*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7}
-header{background:var(--navy);color:white;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.brand{font-size:1.2rem;font-weight:bold}nav a{color:#dce8ff;text-decoration:none;margin:0 8px}
-.hero{padding:64px 7%;background:linear-gradient(135deg,#10233f,#1e4c8c);color:white}
-.hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.25;margin:0 0 14px}.hero p{max-width:650px;color:#e3ecff;font-size:1.1rem}
-.btn{display:inline-block;background:#fff;color:var(--navy);padding:10px 18px;border-radius:12px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
-.btn.blue{background:var(--blue);color:white}.wrap{padding:35px 7%}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.search{padding:10px 14px;border:1px solid #d4dce8;border-radius:10px;font:inherit;min-width:230px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:20px}
-.card{background:white;border:1px solid #e2e8f0;border-radius:18px;padding:20px;box-shadow:0 6px 20px #10233f0a}
-.tag{display:inline-block;background:var(--sky);color:#1e4c8c;padding:3px 10px;border-radius:20px;font-size:.85rem}
-.card h3{margin:12px 0 5px}.muted{color:var(--muted)}
-.lesson{display:none;margin-top:20px;background:white;border:1px solid #dce5f2;border-radius:18px;padding:20px}
-.lesson iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#0b1728}
-footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #e5eaf2}
-@media(max-width:600px){header{padding:15px 5%}.hero,.wrap{padding-left:5%;padding-right:5%}}
+:root{--bg:#0b1220;--panel:#121c2e;--panel2:#18253a;--text:#f3f6fc;--muted:#aab6ca;--blue:#4ea1ff;--cyan:#58d5e8;--line:#26364f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#142849 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+.wrap{max-width:1180px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 0 25px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:bold;font-size:22px}.logo{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#07111e;font-size:25px}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 16px;border-radius:12px;cursor:pointer;font-weight:bold}.nav button.active,.btn.primary{background:var(--blue);color:#07111e;border-color:var(--blue)}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:20px;align-items:stretch}.heroMain,.heroSide,.stat,.course,.lesson,.section{background:linear-gradient(145deg,var(--panel),#0f192a);border:1px solid var(--line);border-radius:22px;padding:25px}
+.eyebrow{color:var(--cyan);font-weight:bold}.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.25;margin:12px 0}.hero p,.muted{color:var(--muted)}.heroSide{display:flex;flex-direction:column;justify-content:center;text-align:center}.atom{font-size:85px;color:var(--cyan);text-shadow:0 0 28px #4ea1ff55}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 32px}.stat strong{font-size:30px;display:block;color:var(--cyan)}.stat span{color:var(--muted)}
+.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:30px 0 15px}.sectionHead h2{margin:0}.search{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 15px;color:var(--text);min-width:230px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.course{padding:0;overflow:hidden}.courseTop{padding:22px;background:linear-gradient(135deg,#1b3b63,#173047)}.courseTop .symbol{font-size:38px}.courseBody{padding:20px}.course h3{margin:4px 0 8px}.tag{display:inline-block;color:var(--cyan);background:#163343;border-radius:8px;padding:4px 9px;font-size:13px;margin-bottom:8px}
+.course p{color:var(--muted);min-height:48px}.course .btn{width:100%;margin-top:8px}.hidden{display:none!important}
+.back{margin-bottom:18px}.list{display:grid;gap:12px}.lesson{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px}.lesson h3{margin:0}.lesson small{color:var(--muted)}
+.lessonView{max-width:850px;margin:auto}.videoMock{aspect-ratio:16/9;background:linear-gradient(135deg,#172b45,#0a101b);border:1px solid var(--line);border-radius:18px;display:grid;place-items:center;font-size:55px;color:var(--cyan);margin:18px 0}
+footer{border-top:1px solid var(--line);margin-top:45px;padding:25px 0;color:var(--muted);text-align:center}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.wrap{padding:14px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.heroMain,.heroSide{padding:20px}.brand{font-size:18px}}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">⚛️ فيزياء مع محمود</div>
-  <nav><a href="#courses">الكورسات</a><a href="#about">عن المنصة</a></nav>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">∑</div><span>فيزياء مع محمود</span></div>
+  <nav class="nav">
+    <button class="active" data-page="home">الرئيسية</button>
+    <button data-page="courses">الكورسات</button>
+    <button data-page="about">عن المنصة</button>
+  </nav>
 </header>
-<section class="hero">
-  <h1>افهم الفيزياء…<br>مش بس احفظها</h1>
-  <p>شرح واضح، أمثلة خطوة بخطوة، وتدريب يساعدك تبني فهم قوي في الفيزياء.</p>
-  <a class="btn" href="#courses">تصفّح الكورسات</a>
+<main id="app">
+<section id="home">
+  <div class="hero">
+    <div class="heroMain">
+      <div class="eyebrow">رحلتك لفهم الفيزياء تبدأ هنا</div>
+      <h1>افهم الفكرة.<br><span style="color:var(--cyan)">حل بثقة.</span></h1>
+      <p>شرح منظم، تدريبات متدرجة، ومراجعة تساعدك تبني فهمًا حقيقيًا لقوانين الفيزياء.</p>
+      <button class="btn primary" onclick="showPage('courses')">استكشف الكورسات ←</button>
+    </div>
+    <div class="heroSide"><div class="atom">⚛</div><h2>الفيزياء أبسط<br>لما نفهمها صح</h2><p>تعلم خطوة بخطوة</p></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong>3</strong><span>مسارات تعليمية تجريبية</span></div>
+    <div class="stat"><strong>∞</strong><span>فرص للفهم والتدريب</span></div>
+    <div class="stat"><strong>1</strong><span>هدفنا: فهم أقوى</span></div>
+  </div>
+  <div class="sectionHead"><h2>الكورسات المتاحة</h2><button class="btn" onclick="showPage('courses')">عرض الكل</button></div>
+  <div class="grid" id="homeCourses"></div>
 </section>
-<main class="wrap" id="courses">
-  <div class="section-head">
-    <div><h2>الكورسات</h2><div class="muted">اختار الكورس وابدأ التعلّم</div></div>
-    <input class="search" id="search" placeholder="ابحث عن كورس..." aria-label="ابحث عن كورس">
-  </div>
-  <div class="grid" id="courseGrid">
-    <article class="card" data-title="الحركة الموجية">
-      <span class="tag">فيزياء</span><h3>مقدمة في الحركة الموجية</h3>
-      <p class="muted">تعريف الموجات، أنواعها، وأهم الكميات الفيزيائية.</p>
-      <button class="btn blue" onclick="openLesson('lesson1')">افتح الدرس</button>
-    </article>
-    <article class="card" data-title="الحركة في خط مستقيم">
-      <span class="tag">فيزياء</span><h3>الحركة في خط مستقيم</h3>
-      <p class="muted">المسافة والإزاحة والسرعة والعجلة.</p>
-      <button class="btn blue" onclick="openLesson('lesson2')">افتح الدرس</button>
-    </article>
-    <article class="card" data-title="الكهرباء">
-      <span class="tag">قريبًا</span><h3>أساسيات الكهرباء</h3>
-      <p class="muted">الكميات الكهربائية والعلاقات الأساسية.</p>
-      <button class="btn" disabled>قريبًا</button>
-    </article>
-  </div>
-  <section class="lesson" id="lesson1">
-    <h2>مقدمة في الحركة الموجية</h2>
-    <p class="muted">مكان الفيديو التجريبي. عند إطلاق المنصة، نربط الدرس بفيديو مستضاف بطريقة مناسبة.</p>
-    <div style="background:#0b1728;color:#dbeafe;padding:30px;border-radius:12px;text-align:center">فيديو الدرس سيظهر هنا</div>
-    <p><strong>ملاحظة:</strong> دي نسخة تجريبية؛ الفيديوهات وحسابات الطلاب لم يتم ربطها بعد.</p>
-  </section>
-  <section class="lesson" id="lesson2">
-    <h2>الحركة في خط مستقيم</h2>
-    <p class="muted">هنضيف شرح الدرس والأسئلة بعد تجهيز المحتوى.</p>
-  </section>
+<section id="courses" class="hidden">
+  <div class="sectionHead"><div><h2>الكورسات</h2><p class="muted">اختار المسار اللي تحب تبدأ بيه.</p></div><input id="search" class="search" placeholder="ابحث عن كورس..."></div>
+  <div class="grid" id="allCourses"></div>
+</section>
+<section id="coursePage" class="hidden">
+  <button class="btn back" onclick="showPage('courses')">← رجوع للكورسات</button>
+  <div class="section"><span class="eyebrow">مسار تعليمي</span><h1 id="courseTitle"></h1><p id="courseDesc" class="muted"></p><h2>محتويات الكورس</h2><div id="lessonList" class="list"></div></div>
+</section>
+<section id="lessonPage" class="hidden">
+  <button class="btn back" onclick="openCourse(currentCourse)">← رجوع للدروس</button>
+  <div class="section lessonView"><span class="eyebrow">درس تجريبي</span><h1 id="lessonTitle"></h1><div class="videoMock">▶</div><p class="muted">مكان عرض الفيديو التعليمي. في النسخة التجريبية لا يوجد فيديو مرفوع أو حساب طالب.</p><h2>ملخص الدرس</h2><p id="lessonSummary">سيظهر هنا ملخص الدرس ونقاطه الأساسية.</p><button class="btn primary" onclick="alert('ميزة الاختبار ستُضاف عند ربط المنصة بنظام خلفي.')">ابدأ تدريب الدرس</button></div>
+</section>
+<section id="about" class="hidden">
+  <div class="section"><span class="eyebrow">عن المنصة</span><h1>فيزياء مع محمود</h1><p class="muted">منصة تعليمية قيد التطوير هدفها تقديم الفيزياء بطريقة واضحة، منظمة، وقريبة من الطالب.</p><p>هذه النسخة واجهة تجريبية تعمل على الموقع. تسجيل الطلاب، حفظ التقدم، رفع الفيديوهات والاختبارات الحقيقية تحتاج إلى ربط المنصة بخدمات خلفية آمنة.</p></div>
+</section>
 </main>
-<section class="wrap" id="about">
-  <div class="card"><h2>عن المنصة</h2><p>منصة تعليمية لتقديم شرح الفيزياء بطريقة منظمة، مع دروس وتدريبات ومتابعة تقدّم الطالب.</p></div>
-</section>
-<footer>© <span id="year"></span> فيزياء مع محمود — نسخة أولية تجريبية</footer>
+<footer>© فيزياء مع محمود — منصة تعليمية قيد التطوير</footer>
+</div>
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
-function openLesson(id){document.querySelectorAll('.lesson').forEach(x=>x.style.display='none');const el=document.getElementById(id);el.style.display='block';el.scrollIntoView({behavior:'smooth',block:'start')}
-document.getElementById('search').addEventListener('input',function(){const q=this.value.trim().toLowerCase();document.querySelectorAll('#courseGrid .card').forEach(card=>{card.style.display=card.dataset.title.toLowerCase().includes(q)?'':'none'})});
+const courses=[
+{id:1,title:"الحركة في خط مستقيم",symbol:"➜",level:"تأسيس ومراجعة",desc:"فهم الإزاحة والسرعة والعجلة من خلال أمثلة وتدريبات.",lessons:["الموقع والإزاحة","السرعة القياسية والمتجهة","العجلة","رسوم الحركة البيانية"]},
+{id:2,title:"الحركة الموجية",symbol:"〰",level:"شرح وتطبيق",desc:"تعرف على خصائص الموجات والعلاقات الأساسية بينها.",lessons:["مفهوم الحركة الموجية","الطول الموجي والتردد","سرعة الموجة","التداخل والحيود"]},
+{id:3,title:"الكهرباء",symbol:"ϟ",level:"شرح وتدريب",desc:"ابدأ بفهم الشحنة والتيار والجهد والمقاومة.",lessons:["الشحنة الكهربائية","شدة التيار","فرق الجهد","قانون أوم"]}];
+let currentCourse=1;
+function card(c){return `<article class="course"><div class="courseTop"><div class="symbol">${c.symbol}</div><span class="tag">${c.level}</span></div><div class="courseBody"><h3>${c.title}</h3><p>${c.desc}</p><button class="btn primary" onclick="openCourse(${c.id})">عرض الكورس</button></div></article>`}
+document.getElementById("homeCourses").innerHTML=courses.map(card).join("");
+document.getElementById("allCourses").innerHTML=courses.map(card).join("");
+function showPage(page){document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));document.getElementById(page).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));window.scrollTo(0,0)}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+function openCourse(id){currentCourse=id;const c=courses.find(x=>x.id===id);document.getElementById("courseTitle").textContent=c.title;document.getElementById("courseDesc").textContent=c.desc;document.getElementById("lessonList").innerHTML=c.lessons.map((l,i)=>`<div class="lesson"><div><h3>${i+1}. ${l}</h3><small>درس تجريبي • محتوى توضيحي</small></div><button class="btn primary" onclick="openLesson(${i})">افتح الدرس</button></div>`).join("");showPage("coursePage")}
+function openLesson(i){const c=courses.find(x=>x.id===currentCourse);document.getElementById("lessonTitle").textContent=c.lessons[i];document.getElementById("lessonSummary").textContent="هذا مكان ملخص "+c.lessons[i]+"، ويمكن إضافة شرح ونقاط مهمة وأسئلة بعد تجهيز المحتوى.";showPage("lessonPage")}
+document.getElementById("search").addEventListener("input",e=>{const q=e.target.value.trim();document.getElementById("allCourses").innerHTML=courses.filter(c=>(c.title+" "+c.desc).includes(q)).map(card).join("")});
 </script>
 </body>
 </html>
