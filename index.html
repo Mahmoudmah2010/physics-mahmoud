@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فيزياء مع محمود</title>
+<style>
+:root{--navy:#10233f;--blue:#2563eb;--sky:#eaf2ff;--ink:#172033;--muted:#637083;--paper:#f7f9fc}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7}
+header{background:var(--navy);color:white;padding:18px 7%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{font-size:1.2rem;font-weight:bold}nav a{color:#dce8ff;text-decoration:none;margin:0 8px}
+.hero{padding:64px 7%;background:linear-gradient(135deg,#10233f,#1e4c8c);color:white}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.25;margin:0 0 14px}.hero p{max-width:650px;color:#e3ecff;font-size:1.1rem}
+.btn{display:inline-block;background:#fff;color:var(--navy);padding:10px 18px;border-radius:12px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.btn.blue{background:var(--blue);color:white}.wrap{padding:35px 7%}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.search{padding:10px 14px;border:1px solid #d4dce8;border-radius:10px;font:inherit;min-width:230px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:20px}
+.card{background:white;border:1px solid #e2e8f0;border-radius:18px;padding:20px;box-shadow:0 6px 20px #10233f0a}
+.tag{display:inline-block;background:var(--sky);color:#1e4c8c;padding:3px 10px;border-radius:20px;font-size:.85rem}
+.card h3{margin:12px 0 5px}.muted{color:var(--muted)}
+.lesson{display:none;margin-top:20px;background:white;border:1px solid #dce5f2;border-radius:18px;padding:20px}
+.lesson iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#0b1728}
+footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid #e5eaf2}
+@media(max-width:600px){header{padding:15px 5%}.hero,.wrap{padding-left:5%;padding-right:5%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">⚛️ فيزياء مع محمود</div>
+  <nav><a href="#courses">الكورسات</a><a href="#about">عن المنصة</a></nav>
+</header>
+<section class="hero">
+  <h1>افهم الفيزياء…<br>مش بس احفظها</h1>
+  <p>شرح واضح، أمثلة خطوة بخطوة، وتدريب يساعدك تبني فهم قوي في الفيزياء.</p>
+  <a class="btn" href="#courses">تصفّح الكورسات</a>
+</section>
+<main class="wrap" id="courses">
+  <div class="section-head">
+    <div><h2>الكورسات</h2><div class="muted">اختار الكورس وابدأ التعلّم</div></div>
+    <input class="search" id="search" placeholder="ابحث عن كورس..." aria-label="ابحث عن كورس">
+  </div>
+  <div class="grid" id="courseGrid">
+    <article class="card" data-title="الحركة الموجية">
+      <span class="tag">فيزياء</span><h3>مقدمة في الحركة الموجية</h3>
+      <p class="muted">تعريف الموجات، أنواعها، وأهم الكميات الفيزيائية.</p>
+      <button class="btn blue" onclick="openLesson('lesson1')">افتح الدرس</button>
+    </article>
+    <article class="card" data-title="الحركة في خط مستقيم">
+      <span class="tag">فيزياء</span><h3>الحركة في خط مستقيم</h3>
+      <p class="muted">المسافة والإزاحة والسرعة والعجلة.</p>
+      <button class="btn blue" onclick="openLesson('lesson2')">افتح الدرس</button>
+    </article>
+    <article class="card" data-title="الكهرباء">
+      <span class="tag">قريبًا</span><h3>أساسيات الكهرباء</h3>
+      <p class="muted">الكميات الكهربائية والعلاقات الأساسية.</p>
+      <button class="btn" disabled>قريبًا</button>
+    </article>
+  </div>
+  <section class="lesson" id="lesson1">
+    <h2>مقدمة في الحركة الموجية</h2>
+    <p class="muted">مكان الفيديو التجريبي. عند إطلاق المنصة، نربط الدرس بفيديو مستضاف بطريقة مناسبة.</p>
+    <div style="background:#0b1728;color:#dbeafe;padding:30px;border-radius:12px;text-align:center">فيديو الدرس سيظهر هنا</div>
+    <p><strong>ملاحظة:</strong> دي نسخة تجريبية؛ الفيديوهات وحسابات الطلاب لم يتم ربطها بعد.</p>
+  </section>
+  <section class="lesson" id="lesson2">
+    <h2>الحركة في خط مستقيم</h2>
+    <p class="muted">هنضيف شرح الدرس والأسئلة بعد تجهيز المحتوى.</p>
+  </section>
+</main>
+<section class="wrap" id="about">
+  <div class="card"><h2>عن المنصة</h2><p>منصة تعليمية لتقديم شرح الفيزياء بطريقة منظمة، مع دروس وتدريبات ومتابعة تقدّم الطالب.</p></div>
+</section>
+<footer>© <span id="year"></span> فيزياء مع محمود — نسخة أولية تجريبية</footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+function openLesson(id){document.querySelectorAll('.lesson').forEach(x=>x.style.display='none');const el=document.getElementById(id);el.style.display='block';el.scrollIntoView({behavior:'smooth',block:'start')}
+document.getElementById('search').addEventListener('input',function(){const q=this.value.trim().toLowerCase();document.querySelectorAll('#courseGrid .card').forEach(card=>{card.style.display=card.dataset.title.toLowerCase().includes(q)?'':'none'})});
+</script>
+</body>
+</html>
